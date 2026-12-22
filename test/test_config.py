@@ -164,6 +164,21 @@ def test_matlab_options_coerce_filters() -> None:
     assert coerced["filters"] == []
 
 
+def test_matlab_options_default_filters() -> None:
+    """MatlabOptions preserves the documented default filters when omitted."""
+    options = MatlabOptions.from_data()
+    assert len(options.filters) == 1
+    pattern, exclude = options.filters[0]
+    assert exclude is True
+    assert pattern.search("delete") is not None
+    assert pattern.search("disp") is not None
+    assert pattern.search("display_info") is None
+
+    # Explicit empty or None still disables filtering.
+    assert MatlabOptions.from_data(filters=[]).filters == []
+    assert MatlabOptions.from_data(filters=None).filters == []
+
+
 def test_matlab_input_options_extract_extra() -> None:
     """Test MatlabInputOptions._extract_extra method."""
     data = {

@@ -65,6 +65,13 @@ if TYPE_CHECKING:
     from collections.abc import MutableMapping
 
 
+_DEFAULT_FILTERS: tuple[str, ...] = ("!^delete$|^disp$",)
+
+
+def _compile_filters(filters: list[str] | tuple[str, ...] | None) -> list[tuple[re.Pattern, bool]]:
+    return [(re.compile(filtr.lstrip("!")), filtr.startswith("!")) for filtr in filters or ()]
+
+
 @dataclass(frozen=True, kw_only=True)
 class GoogleStyleOptions:
     """Google style docstring options."""
@@ -378,7 +385,7 @@ class MatlabInputOptions:
             """,
         ),
     ] = field(
-        default_factory=lambda: ["!^delete$|^disp$"],
+        default_factory=lambda: list(_DEFAULT_FILTERS),
     )
 
     group_by_category: Annotated[
@@ -790,7 +797,9 @@ class MatlabInputOptions:
 class MatlabOptions(MatlabInputOptions):
     """Final options passed as template context."""
 
-    filters: list[tuple[re.Pattern, bool]] = field(default_factory=list)  # ty: ignore[invalid-attribute-override]
+    filters: list[tuple[re.Pattern, bool]] = field(  # ty: ignore[invalid-attribute-override]
+        default_factory=lambda: _compile_filters(_DEFAULT_FILTERS),
+    )
     """A list of filters applied to filter objects based on their name."""
 
     summary: SummaryOption = field(default_factory=SummaryOption)  # ty: ignore[invalid-mutable-override]
@@ -800,10 +809,7 @@ class MatlabOptions(MatlabInputOptions):
     def coerce(cls, **data: Any) -> MutableMapping[str, Any]:
         """Create an instance from a dictionary."""
         if "filters" in data:
-            data["filters"] = [
-                (re.compile(filtr.lstrip("!")), filtr.startswith("!"))
-                for filtr in data["filters"] or ()
-            ]
+            data["filters"] = _compile_filters(data["filters"])
         return super().coerce(**data)
 
 
