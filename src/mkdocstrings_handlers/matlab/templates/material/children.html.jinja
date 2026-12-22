@@ -116,7 +116,7 @@ Context:
               {% filter heading(heading_level, id=html_id ~ "-scripts") %}Scripts{% endfilter %}
             {% endif %}
             {% with heading_level = heading_level + extra_level %}
-              {% for script in scripts|order_members(config.members_order.alphabetical, members_list) %}
+              {% for script in scripts|order_members("alphabetical", members_list) %}
                 {% include script|get_template %}
               {% endfor %}
             {% endwith %}

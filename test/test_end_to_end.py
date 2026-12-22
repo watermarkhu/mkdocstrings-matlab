@@ -501,3 +501,34 @@ def test_end_to_end_class_property_crossrefs(
     html = _render(session_handler, "class_property", final_options)
     assert "moduleNamespace.namespaceClass" in html
     assert "<autoref" in html
+
+
+def test_end_to_end_scripts_ordered_alphabetically(tmp_path, mkdocs_conf, ext_markdown) -> None:
+    """Scripts inside a container are sorted alphabetically instead of via Undefined."""
+    from mkdocstrings_handlers.matlab.handler import get_handler
+
+    ns_dir = tmp_path / "+scriptNs"
+    ns_dir.mkdir()
+    for name in ("zeta_script", "mid_script", "alpha_script"):
+        (ns_dir / f"{name}.m").write_text(f"% Docstring for {name}.\nx = 1;\n", encoding="utf-8")
+
+    local_handler = get_handler(
+        theme="material",
+        custom_templates=None,
+        tool_config=mkdocs_conf,
+        handler_config={"paths": [str(tmp_path)], "paths_recursive": False},
+        mdx=mkdocs_conf["markdown_extensions"],
+        mdx_config=mkdocs_conf["mdx_configs"],
+    )
+    local_handler._update_env(ext_markdown)
+
+    options = local_handler.get_options({"show_source": False})
+    data = local_handler.collect("+scriptNs", options)
+    # Force reverse insertion order so the test fails without explicit sorting.
+    data.members = {k: data.members[k] for k in ("zeta_script", "mid_script", "alpha_script")}
+    html = local_handler.render(data, options)
+
+    alpha_pos = html.index("alpha_script")
+    mid_pos = html.index("mid_script")
+    zeta_pos = html.index("zeta_script")
+    assert alpha_pos < mid_pos < zeta_pos
