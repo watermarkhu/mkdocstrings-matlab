@@ -102,3 +102,46 @@ def test_superfences_configuration_preserves_other_fences_and_is_idempotent() ->
     assert fences[1]["format"] is highlight_matlab
     assert fences[1]["validator"] is validate_matlab_fence
     assert len(fences) == 2
+
+
+def test_highlight_matlab_blank_line_does_not_inherit_comment_scope() -> None:
+    source = "% comment\n\nx = 1\n"
+    result = highlight_matlab(source, "matlab", "matlab", {}, None, classes=[], attrs={})
+
+    assert '<span class="tm-source-matlab">\n</span>' in result
+
+
+def test_highlight_matlab_empty_tokens_falls_back_to_root_scope(monkeypatch) -> None:
+    from types import SimpleNamespace
+
+    from mkdocstrings_handlers.matlab import highlighting
+
+    class _EmptyTokenGrammar:
+        root_scope_name = "source.matlab"
+
+        def tokenize_line(self, line: str, state: object) -> SimpleNamespace:
+            return SimpleNamespace(tokens=[], ruleStack=state)
+
+    monkeypatch.setattr(highlighting, "matlab_grammar", _EmptyTokenGrammar)
+
+    result = highlight_matlab("a\nb", "matlab", "matlab", {}, None, classes=[], attrs={})
+    assert '<span class="tm-source-matlab">\n</span>' in result
+
+
+def test_material_stylesheet_defines_all_textmate_token_classes() -> None:
+    from pathlib import Path
+
+    from mkdocstrings_handlers.matlab.highlighting import _CATEGORIES
+
+    css = (
+        Path(__file__).resolve().parents[1]
+        / "src"
+        / "mkdocstrings_handlers"
+        / "matlab"
+        / "templates"
+        / "material"
+        / "style.css"
+    ).read_text(encoding="utf-8")
+
+    for category in {cat for _, cat in _CATEGORIES}:
+        assert f".tm-token-{category}" in css

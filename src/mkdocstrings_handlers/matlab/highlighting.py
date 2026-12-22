@@ -94,11 +94,13 @@ def highlight_matlab(
     state = None
     lines = source.split("\n")
     rendered: list[str] = []
-    final_scopes = (grammar.root_scope_name,)
 
     for index, line in enumerate(lines):
         result = grammar.tokenize_line(line, state)
         state = result.ruleStack
+        final_scopes = (
+            tuple(result.tokens[-1].scopes) if result.tokens else (grammar.root_scope_name,)
+        )
         for token in result.tokens:
             value = line[token.startIndex : token.endIndex]
             if not value:
