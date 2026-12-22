@@ -81,6 +81,128 @@ def test_do_function_docstring_no_docstring() -> None:
     assert sections == []
 
 
+def test_do_function_docstring_arguments_block_without_top_level_docstring() -> None:
+    """Arguments-block docs still render when the function has no top-level docstring."""
+    arg = _FakeArgument(
+        name="x",
+        kind=ArgumentKind.positional_only,
+        type="double",
+        docstring=Docstring("Input value.", lineno=3, endlineno=3),
+    )
+    func = _FakeFunction(name="no_top_doc", docstring=None, arguments=[arg], returns=None)
+
+    sections = rendering.do_function_docstring(
+        func,  # ty: ignore[invalid-assignment]
+        parse_arguments=True,
+        show_docstring_input_arguments=True,
+        show_docstring_name_value_arguments=True,
+        show_docstring_output_arguments=True,
+        docstring_style="google",
+        docstring_options=None,
+    )
+
+    assert len(sections) == 1
+    assert sections[0].kind.value == "parameters"
+    assert sections[0].value[0].name == "x"
+
+
+def test_do_function_docstring_tracks_positional_and_name_value_separately() -> None:
+    """Documenting positional args in the docstring does not hide name-value args from arguments block."""
+    kwarg = _FakeArgument(
+        name="verbose",
+        kind=ArgumentKind.keyword_only,
+        default="false",
+        type="logical",
+        docstring=Docstring("Enable verbose output.", lineno=5, endlineno=5),
+    )
+    func = _FakeFunction(
+        name="split_docs",
+        docstring=Docstring(
+            "Summary.\n\nArguments:\n    x (double): Input.", lineno=1, endlineno=4
+        ),
+        arguments=[kwarg],
+        returns=None,
+    )
+
+    sections = rendering.do_function_docstring(
+        func,  # ty: ignore[invalid-assignment]
+        parse_arguments=True,
+        show_docstring_input_arguments=True,
+        show_docstring_name_value_arguments=True,
+        show_docstring_output_arguments=False,
+        docstring_style="google",
+        docstring_options=None,
+    )
+
+    kinds = [s.kind.value for s in sections]
+    assert "parameters" in kinds
+    assert "other parameters" in kinds
+
+
+def test_do_function_docstring_does_not_duplicate_docstring_name_value_arguments() -> None:
+    """Name-value args in the docstring are not duplicated from the arguments block."""
+    std_arg = _FakeArgument(
+        name="x",
+        kind=ArgumentKind.positional_only,
+        type="double",
+        docstring=Docstring("Positional input.", lineno=4, endlineno=4),
+    )
+    kwarg = _FakeArgument(
+        name="verbose",
+        kind=ArgumentKind.keyword_only,
+        default="false",
+        type="logical",
+        docstring=Docstring("Enable verbose output.", lineno=5, endlineno=5),
+    )
+    func = _FakeFunction(
+        name="nv_in_doc",
+        docstring=Docstring(
+            "Summary.\n\nName-value arguments:\n    verbose (logical): From docstring.",
+            lineno=1,
+            endlineno=4,
+        ),
+        arguments=[std_arg, kwarg],
+        returns=None,
+    )
+
+    sections = rendering.do_function_docstring(
+        func,  # ty: ignore[invalid-assignment]
+        parse_arguments=True,
+        show_docstring_input_arguments=True,
+        show_docstring_name_value_arguments=True,
+        show_docstring_output_arguments=False,
+        docstring_style="google",
+        docstring_options=None,
+    )
+
+    kinds = [s.kind.value for s in sections]
+    assert kinds.count("parameters") == 1
+    assert kinds.count("other parameters") == 1
+
+
+def test_do_function_docstring_handles_none_arguments_and_returns() -> None:
+    """Functions with arguments=None and returns=None do not error."""
+    func = _FakeFunction(
+        name="none_args",
+        docstring=Docstring("Summary only.", lineno=1, endlineno=1),
+        arguments=None,
+        returns=None,
+    )
+
+    sections = rendering.do_function_docstring(
+        func,  # ty: ignore[invalid-assignment]
+        parse_arguments=True,
+        show_docstring_input_arguments=True,
+        show_docstring_name_value_arguments=True,
+        show_docstring_output_arguments=True,
+        docstring_style="google",
+        docstring_options=None,
+    )
+
+    assert len(sections) == 1
+    assert sections[0].kind.value == "text"
+
+
 def test_do_as_inheritance_diagram_with_single_class() -> None:
     """Test inheritance diagram that results in single node (should return None)."""
 

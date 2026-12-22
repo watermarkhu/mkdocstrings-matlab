@@ -49,7 +49,7 @@ headings_root = snapshot(
             ("show_root_full_path", True),
             ("show_root_heading", True),
             ("show_root_members_full_path", True),
-        ): external("hash:fbdb38ecf7b1*.html"),
+        ): external("hash:80ea85e67be0*.html"),
         (
             ("show_root_full_path", True),
             ("show_root_heading", False),
@@ -136,16 +136,16 @@ headings_namespace = snapshot(
 toc = snapshot(
     {
         (("show_root_toc_entry", False), ("show_symbol_type_toc", True)): external(
-            "hash:4bf1de629599*.html"
+            "hash:1eb6c0337ae8*.html"
         ),
         (("show_root_toc_entry", False), ("show_symbol_type_toc", False)): external(
-            "hash:71ea20e9fc7c*.html"
+            "hash:c7aff84a7131*.html"
         ),
         (("show_root_toc_entry", True), ("show_symbol_type_toc", False)): external(
-            "hash:77e453a502c2*.html"
+            "hash:9f7d4d12c4e8*.html"
         ),
         (("show_root_toc_entry", True), ("show_symbol_type_toc", True)): external(
-            "hash:d8f6343d27de*.html"
+            "hash:55cdde40129a*.html"
         ),
     }
 )
@@ -408,7 +408,7 @@ docstring_arguments = snapshot(
             ("docstring_section_style", "table"),
             ("parse_arguments", True),
             ("show_docstring_examples", True),
-        ): external("hash:cb1da721afb0*.html"),
+        ): external("hash:28121def918d*.html"),
         (
             ("docstring_section_style", "table"),
             ("parse_arguments", False),
@@ -418,7 +418,7 @@ docstring_arguments = snapshot(
             ("docstring_section_style", "table"),
             ("parse_arguments", True),
             ("show_docstring_examples", False),
-        ): external("hash:75cc9eca631b*.html"),
+        ): external("hash:1d21b4c0d95c*.html"),
         (
             ("docstring_section_style", "table"),
             ("parse_arguments", False),
@@ -560,7 +560,7 @@ docstring_function = snapshot(
             ("show_docstring_input_arguments", False),
             ("show_docstring_name_value_arguments", True),
             ("show_docstring_output_arguments", False),
-        ): external("hash:2bdff1db2364*.html"),
+        ): external("hash:80f193c7fc2f*.html"),
         (
             ("show_docstring_input_arguments", False),
             ("show_docstring_name_value_arguments", False),
@@ -570,7 +570,7 @@ docstring_function = snapshot(
             ("show_docstring_input_arguments", True),
             ("show_docstring_name_value_arguments", True),
             ("show_docstring_output_arguments", False),
-        ): external("hash:b5abfe8044cc*.html"),
+        ): external("hash:d5154abdda29*.html"),
         (
             ("show_docstring_input_arguments", True),
             ("show_docstring_name_value_arguments", False),
@@ -580,12 +580,12 @@ docstring_function = snapshot(
             ("show_docstring_input_arguments", False),
             ("show_docstring_name_value_arguments", True),
             ("show_docstring_output_arguments", True),
-        ): external("hash:c6fc804d12cd*.html"),
+        ): external("hash:e00c60cd119b*.html"),
         (
             ("show_docstring_input_arguments", True),
             ("show_docstring_name_value_arguments", True),
             ("show_docstring_output_arguments", True),
-        ): external("hash:053429d89158*.html"),
+        ): external("hash:18cd40cc3b22*.html"),
         (
             ("show_docstring_input_arguments", True),
             ("show_docstring_name_value_arguments", False),
@@ -614,41 +614,41 @@ signatures = snapshot(
             ("separate_signature", True),
             ("show_signature_annotations", False),
             ("signature_crossrefs", True),
-        ): external("hash:c0dfd29713ed*.html"),
+        ): external("hash:74cfda13d111*.html"),
         (
             ("separate_signature", True),
             ("show_signature_annotations", True),
             ("signature_crossrefs", False),
-        ): external("hash:43dc7cbecc65*.html"),
+        ): external("hash:f0f92cc82840*.html"),
         (
             ("separate_signature", False),
             ("show_signature_annotations", False),
             ("signature_crossrefs", False),
-        ): external("hash:c6b58a620bda*.html"),
+        ): external("hash:49594796f721*.html"),
         (
             ("separate_signature", False),
             ("show_signature_annotations", True),
             ("signature_crossrefs", True),
-        ): external("hash:bfd68cee0e92*.html"),
+        ): external("hash:dc8a3cb1d04b*.html"),
         (
             ("separate_signature", True),
             ("show_signature_annotations", True),
             ("signature_crossrefs", True),
-        ): external("hash:eac5703b19c0*.html"),
+        ): external("hash:74a43c7ca516*.html"),
         (
             ("separate_signature", True),
             ("show_signature_annotations", False),
             ("signature_crossrefs", False),
-        ): external("hash:f6c6d9263e1c*.html"),
+        ): external("hash:1ee58d1b943a*.html"),
         (
             ("separate_signature", False),
             ("show_signature_annotations", False),
             ("signature_crossrefs", True),
-        ): external("hash:394b9f67b66b*.html"),
+        ): external("hash:8345abc01a44*.html"),
         (
             ("separate_signature", False),
             ("show_signature_annotations", True),
             ("signature_crossrefs", False),
-        ): external("hash:d4800ac98a81*.html"),
+        ): external("hash:d4a0c22302fb*.html"),
     }
 )
