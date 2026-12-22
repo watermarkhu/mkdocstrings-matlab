@@ -13,10 +13,10 @@ signature_show = snapshot(
             "d3f96b8d107b*.html"
         ),
         (("identifier", "moduleClass"), ("show_signature", True)): external(
-            "hash:7589cda3f729*.html"
+            "hash:3434c6fccaee*.html"
         ),
         (("identifier", "moduleClass"), ("show_signature", False)): external(
-            "hash:0dc4897f65cf*.html"
+            "hash:04925297663f*.html"
         ),
         (("identifier", "classFolder"), ("show_signature", True)): external(
             "hash:9bdbcd111c2c*.html"
@@ -29,8 +29,8 @@ signature_show = snapshot(
 
 inheritance = snapshot(
     {
-        (("show_bases", False),): external("0f17233207bf*.html"),
-        (("show_bases", True),): external("da803de75149*.html"),
+        (("show_bases", False),): external("hash:a5f701c36905*.html"),
+        (("show_bases", True),): external("hash:cbe9535ddb87*.html"),
     }
 )
 
@@ -136,16 +136,16 @@ headings_namespace = snapshot(
 toc = snapshot(
     {
         (("show_root_toc_entry", False), ("show_symbol_type_toc", True)): external(
-            "hash:4bf1de629599*.html"
+            "hash:af053b6bd781*.html"
         ),
         (("show_root_toc_entry", False), ("show_symbol_type_toc", False)): external(
-            "hash:71ea20e9fc7c*.html"
+            "hash:083fb833203d*.html"
         ),
         (("show_root_toc_entry", True), ("show_symbol_type_toc", False)): external(
-            "hash:77e453a502c2*.html"
+            "hash:29dee39262b6*.html"
         ),
         (("show_root_toc_entry", True), ("show_symbol_type_toc", True)): external(
-            "hash:d8f6343d27de*.html"
+            "hash:159377fdabea*.html"
         ),
     }
 )
@@ -188,9 +188,9 @@ members = snapshot(
             ("filters", ("!method1",)),
             ("members", True),
             ("members_order", "alphabetical"),
-        ): external("hash:1f4d5eacc78f*.html"),
+        ): external("hash:62b9d830d640*.html"),
         (("filters", ("!method1",)), ("members", True), ("members_order", "source")): external(
-            "hash:7f035d40c198*.html"
+            "hash:3430fb1eba91*.html"
         ),
         (
             ("filters", ("method*",)),
@@ -203,10 +203,10 @@ members = snapshot(
             ("members_order", "source"),
         ): external("hash:2b014ab43c87*.html"),
         (("filters", ("method*",)), ("members", True), ("members_order", "alphabetical")): external(
-            "hash:abe379fb91f0*.html"
+            "hash:11cb8fbdb160*.html"
         ),
         (("filters", ("method*",)), ("members", True), ("members_order", "source")): external(
-            "hash:568c966787a0*.html"
+            "hash:4ef04d6f6e4d*.html"
         ),
         (
             ("filters", False),
@@ -217,10 +217,10 @@ members = snapshot(
             "hash:01ca7e807eab*.html"
         ),
         (("filters", False), ("members", True), ("members_order", "alphabetical")): external(
-            "hash:cd9476a4d9e9*.html"
+            "hash:fe0f839f594b*.html"
         ),
         (("filters", False), ("members", True), ("members_order", "source")): external(
-            "hash:7130f7ac88be*.html"
+            "hash:9f4fc103a202*.html"
         ),
     }
 )
@@ -302,97 +302,97 @@ members_class = snapshot(
             ("inherited_members", False),
             ("private_members", False),
             ("show_attributes", False),
-        ): external("hash:70ab3907fed1*.html"),
+        ): external("hash:c0ae6a7671e5*.html"),
         (
             ("hidden_members", False),
             ("inherited_members", True),
             ("private_members", False),
             ("show_attributes", True),
-        ): external("hash:3d399be45fe4*.html"),
+        ): external("hash:633e41a8caa2*.html"),
         (
             ("hidden_members", True),
             ("inherited_members", True),
             ("private_members", False),
             ("show_attributes", False),
-        ): external("hash:bbd653486543*.html"),
+        ): external("hash:8d1abcfa9673*.html"),
         (
             ("hidden_members", True),
             ("inherited_members", False),
             ("private_members", True),
             ("show_attributes", True),
-        ): external("hash:678233da351b*.html"),
+        ): external("hash:4d5054c239ff*.html"),
         (
             ("hidden_members", False),
             ("inherited_members", True),
             ("private_members", True),
             ("show_attributes", False),
-        ): external("hash:aa7d5b7fec2d*.html"),
+        ): external("hash:72f5e32ed616*.html"),
         (
             ("hidden_members", True),
             ("inherited_members", False),
             ("private_members", False),
             ("show_attributes", True),
-        ): external("hash:d33960f666c9*.html"),
+        ): external("hash:e8623c8c5379*.html"),
         (
             ("hidden_members", False),
             ("inherited_members", False),
             ("private_members", True),
             ("show_attributes", True),
-        ): external("hash:494935f3f4ff*.html"),
+        ): external("hash:3064eb7990c8*.html"),
         (
             ("hidden_members", False),
             ("inherited_members", False),
             ("private_members", True),
             ("show_attributes", False),
-        ): external("hash:28d3b688c603*.html"),
+        ): external("hash:b54a79de807d*.html"),
         (
             ("hidden_members", True),
             ("inherited_members", True),
             ("private_members", True),
             ("show_attributes", True),
-        ): external("hash:280e624c7a5c*.html"),
+        ): external("hash:a9269aa09aff*.html"),
         (
             ("hidden_members", False),
             ("inherited_members", False),
             ("private_members", False),
             ("show_attributes", True),
-        ): external("hash:6340ad77d61a*.html"),
+        ): external("hash:c18d13dabe5b*.html"),
         (
             ("hidden_members", True),
             ("inherited_members", True),
             ("private_members", True),
             ("show_attributes", False),
-        ): external("hash:18cf87b261c0*.html"),
+        ): external("hash:d733a8f7684b*.html"),
         (
             ("hidden_members", False),
             ("inherited_members", True),
             ("private_members", True),
             ("show_attributes", True),
-        ): external("hash:935e04035464*.html"),
+        ): external("hash:18dbd9d10217*.html"),
         (
             ("hidden_members", True),
             ("inherited_members", False),
             ("private_members", True),
             ("show_attributes", False),
-        ): external("hash:5c46f46252e4*.html"),
+        ): external("hash:870cf8e9c6d0*.html"),
         (
             ("hidden_members", True),
             ("inherited_members", True),
             ("private_members", False),
             ("show_attributes", True),
-        ): external("hash:f231cf0535e4*.html"),
+        ): external("hash:b5d7db338d3c*.html"),
         (
             ("hidden_members", False),
             ("inherited_members", True),
             ("private_members", False),
             ("show_attributes", False),
-        ): external("hash:acc894b5bfdf*.html"),
+        ): external("hash:6860ad9a23c1*.html"),
         (
             ("hidden_members", True),
             ("inherited_members", False),
             ("private_members", False),
             ("show_attributes", False),
-        ): external("hash:14375fc21550*.html"),
+        ): external("hash:62d3c2485e6c*.html"),
     }
 )
 
@@ -472,42 +472,42 @@ docstring_class = snapshot(
             ("merge_constructor_into_class", False),
             ("show_docstring_description", False),
             ("show_docstring_properties", False),
-        ): external("hash:97ab1c5513fa*.html"),
+        ): external("hash:5456fbf52eeb*.html"),
         (
             ("merge_constructor_into_class", False),
             ("show_docstring_description", True),
             ("show_docstring_properties", False),
-        ): external("hash:1ddca1666155*.html"),
+        ): external("hash:3e05c4944e32*.html"),
         (
             ("merge_constructor_into_class", False),
             ("show_docstring_description", True),
             ("show_docstring_properties", True),
-        ): external("hash:e97601b5c8d9*.html"),
+        ): external("hash:728b27435e27*.html"),
         (
             ("merge_constructor_into_class", True),
             ("show_docstring_description", False),
             ("show_docstring_properties", False),
-        ): external("hash:5e4aabb64b6b*.html"),
+        ): external("hash:a09692b9e88b*.html"),
         (
             ("merge_constructor_into_class", True),
             ("show_docstring_description", True),
             ("show_docstring_properties", False),
-        ): external("hash:59864ded4f86*.html"),
+        ): external("hash:01f6c0b87e62*.html"),
         (
             ("merge_constructor_into_class", True),
             ("show_docstring_description", False),
             ("show_docstring_properties", True),
-        ): external("hash:81ddc08441fb*.html"),
+        ): external("hash:ecbf33cabf9e*.html"),
         (
             ("merge_constructor_into_class", True),
             ("show_docstring_description", True),
             ("show_docstring_properties", True),
-        ): external("hash:1ea600ce2fa1*.html"),
+        ): external("hash:4616416566ed*.html"),
         (
             ("merge_constructor_into_class", False),
             ("show_docstring_description", False),
             ("show_docstring_properties", True),
-        ): external("hash:5dcc553300dd*.html"),
+        ): external("hash:e2c28ed21974*.html"),
     }
 )
 docstring_namespace = snapshot(

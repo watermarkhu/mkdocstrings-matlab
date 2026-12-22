@@ -591,7 +591,7 @@ def do_as_properties_section(
             DocstringAttribute(
                 name=property.name,
                 description=_parse_docstring_summary(property),
-                annotation=str(property.type),
+                annotation=str(property.type) if property.type is not None else None,
                 value=property.default,  # ty: ignore[invalid-argument-type]
             )
             for property in properties
