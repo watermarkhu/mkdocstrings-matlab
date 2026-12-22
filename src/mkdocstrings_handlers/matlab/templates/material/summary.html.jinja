@@ -7,19 +7,16 @@
   -#}
 {% endblock logs %}
 
-{% with members_list = config.members if root_members else None %}
-  {% if config.summary.modules %}
+{% with members_list = config.members if root_members else None, autoref_hook = AutorefsHook(obj, config) %}
+  {% if config.summary.namespaces %}
     {% include "summary/namespaces.html.jinja" with context %}
   {% endif %}
-
   {% if config.summary.classes %}
     {% include "summary/classes.html.jinja" with context %}
   {% endif %}
-
   {% if config.summary.functions %}
     {% include "summary/functions.html.jinja" with context %}
   {% endif %}
-
   {% if config.summary.properties %}
     {% include "summary/properties.html.jinja" with context %}
   {% endif %}
