@@ -501,3 +501,66 @@ def test_end_to_end_class_property_crossrefs(
     html = _render(session_handler, "class_property", final_options)
     assert "moduleNamespace.namespaceClass" in html
     assert "<autoref" in html
+
+
+def test_end_to_end_summary_namespaces(session_handler: "MatlabHandler") -> None:
+    """Namespace summaries render subnamespaces when summary.namespaces is enabled."""
+    html = _render(
+        session_handler,
+        "+recursiveNamespace",
+        {"summary": {"namespaces": True}, "show_if_no_docstring": True},
+    )
+
+    assert "Namespaces:" in html
+    assert "nested" in html
+
+
+def test_end_to_end_summary_properties_deduplication_and_autoref_hook(
+    tmp_path, mkdocs_conf, ext_markdown
+) -> None:
+    """Auto-summary deduplicates Properties sections and binds autoref_hook."""
+    from mkdocstrings_handlers.matlab.handler import get_handler
+
+    (tmp_path / "DocProps.m").write_text(
+        "classdef DocProps\n"
+        "% Class with documented properties.\n"
+        "%\n"
+        "% Properties:\n"
+        "%     x (double): Documented in docstring.\n"
+        "    properties\n"
+        "        x = 1\n"
+        "        % Inline property docstring.\n"
+        "    end\n"
+        "end\n",
+        encoding="utf-8",
+    )
+    (tmp_path / "PlainProps.m").write_text(
+        "classdef PlainProps\n"
+        "% Class without Properties docstring section.\n"
+        "    properties\n"
+        "        y = 2\n"
+        "        % See [DocProps][] for details.\n"
+        "    end\n"
+        "end\n",
+        encoding="utf-8",
+    )
+
+    local_handler = get_handler(
+        theme="material",
+        custom_templates=None,
+        tool_config=mkdocs_conf,
+        handler_config={"paths": [str(tmp_path)], "paths_recursive": True},
+        mdx=mkdocs_conf["markdown_extensions"],
+        mdx_config=mkdocs_conf["mdx_configs"],
+    )
+    local_handler._update_env(ext_markdown)
+
+    doc_html = _render(local_handler, "DocProps", {"summary": True, "docstring_style": "google"})
+    assert doc_html.count("Properties:") == 1
+
+    plain_html = _render(
+        local_handler, "PlainProps", {"summary": True, "docstring_style": "google"}
+    )
+    assert plain_html.count("Properties:") == 1
+    assert "<autoref" in plain_html
+    assert "DocProps" in plain_html
