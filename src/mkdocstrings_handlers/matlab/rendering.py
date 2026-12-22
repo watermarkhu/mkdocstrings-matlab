@@ -715,9 +715,6 @@ def do_function_docstring(
     docstring_style: DocstringStyle,
     docstring_options: dict[str, Any] | None,
 ) -> list[DocstringSection]:
-    if function.docstring is None:
-        return []
-
     docstring_sections = do_parse_docstring(function.docstring, docstring_style, docstring_options)
     if not parse_arguments or not (
         show_docstring_input_arguments
@@ -726,33 +723,31 @@ def do_function_docstring(
     ):
         return docstring_sections
 
-    docstring_arguments = any(
-        isinstance(doc, DocstringSectionParameters) for doc in docstring_sections
+    docstring_input_arguments = any(
+        type(doc) is DocstringSectionParameters for doc in docstring_sections
+    )
+    docstring_keyword_arguments = any(
+        isinstance(doc, DocstringSectionOtherParameters) for doc in docstring_sections
     )
     docstring_returns = any(isinstance(doc, DocstringSectionReturns) for doc in docstring_sections)
 
-    if not docstring_arguments and function.arguments:
-        arguments_arguments = any(param.docstring is not None for param in function.arguments)
-    else:
-        arguments_arguments = False
-
-    if not docstring_returns and function.returns:
-        arguments_returns = any(ret.docstring is not None for ret in function.returns)
-    else:
-        arguments_returns = False
-
-    document_arguments = not docstring_arguments and arguments_arguments
-    document_returns = not docstring_returns and arguments_returns
-
+    arguments = function.arguments or []
     standard_arguments = [
-        param for param in function.arguments if param.kind is not ArgumentKind.keyword_only
+        param for param in arguments if param.kind is not ArgumentKind.keyword_only
     ]
+    keyword_arguments = [param for param in arguments if param.kind is ArgumentKind.keyword_only]
 
-    keyword_arguments = [
-        param for param in function.arguments if param.kind is ArgumentKind.keyword_only
-    ]
+    document_input_arguments = not docstring_input_arguments and any(
+        param.docstring is not None for param in standard_arguments
+    )
+    document_keyword_arguments = not docstring_keyword_arguments and any(
+        param.docstring is not None for param in keyword_arguments
+    )
+    document_returns = not docstring_returns and any(
+        ret.docstring is not None for ret in (function.returns or [])
+    )
 
-    if show_docstring_input_arguments and document_arguments and standard_arguments:
+    if show_docstring_input_arguments and document_input_arguments and standard_arguments:
         docstring_sections.append(
             DocstringSectionParameters(
                 [
@@ -768,7 +763,7 @@ def do_function_docstring(
             )
         )
 
-    if show_docstring_name_value_arguments and document_arguments and keyword_arguments:
+    if show_docstring_name_value_arguments and document_keyword_arguments and keyword_arguments:
         docstring_sections.append(
             DocstringSectionOtherParameters(
                 [
