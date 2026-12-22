@@ -94,7 +94,7 @@ jobs:
       - name: Run ruff linting
         run: |
           echo "## 🔍 Ruff Linting Results" >> $GITHUB_STEP_SUMMARY
-          if uv run ruff check --output-format=github .; then
+          if uv run --no-sync ruff check --output-format=github .; then
             echo "✅ No linting errors found" >> $GITHUB_STEP_SUMMARY
           else
             echo "❌ Linting errors found" >> $GITHUB_STEP_SUMMARY
@@ -104,7 +104,7 @@ jobs:
       - name: Run ruff formatting check
         run: |
           echo "## 🎨 Code Formatting Check" >> $GITHUB_STEP_SUMMARY
-          if uv run ruff format --check .; then
+          if uv run --no-sync ruff format --check .; then
             echo "✅ Code formatting is correct" >> $GITHUB_STEP_SUMMARY
           else
             echo "❌ Code formatting issues found" >> $GITHUB_STEP_SUMMARY
@@ -114,7 +114,7 @@ jobs:
       - name: Run Ty type checking
         run: |
           echo "## 🔧 Ty Type Checking Results" >> $GITHUB_STEP_SUMMARY
-          if uv run ty check; then
+          if uv run --no-sync ty check; then
             echo "✅ No type errors found" >> $GITHUB_STEP_SUMMARY
           else
             echo "❌ Type errors found" >> $GITHUB_STEP_SUMMARY
@@ -123,7 +123,7 @@ jobs:
 
       - name: Run tests
         run: |
-          if uv run pytest -v --tb=short --color=yes \
+          if uv run --no-sync pytest -v --tb=short --color=yes \
             --cov mkdocstrings_handlers.matlab --cov-branch --cov-report=xml \
             --junit-xml=pytest.xml; then
             echo '# ✅ Tests passed' >> $GITHUB_STEP_SUMMARY
@@ -136,7 +136,7 @@ jobs:
         if: (!cancelled())
         run: |
           echo '### Test Coverage Summary' >> $GITHUB_STEP_SUMMARY
-          uv run coverage report --show-missing --format=markdown >> $GITHUB_STEP_SUMMARY
+          uv run --no-sync coverage report --show-missing --format=markdown >> $GITHUB_STEP_SUMMARY
 
       - name: Upload Test Results
         if: (!cancelled())
