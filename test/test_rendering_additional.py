@@ -206,6 +206,8 @@ def test_do_as_properties_section() -> None:
     # Test with check_public=False (should include all)
     section = rendering.do_as_properties_section(context, properties, check_public=False)
     assert len(section.value) == 2
+    assert section.value[0].annotation == "double"
+    assert section.value[1].annotation is None
 
 
 def test_do_as_functions_section() -> None:

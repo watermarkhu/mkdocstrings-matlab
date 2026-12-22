@@ -501,3 +501,52 @@ def test_end_to_end_class_property_crossrefs(
     html = _render(session_handler, "class_property", final_options)
     assert "moduleNamespace.namespaceClass" in html
     assert "<autoref" in html
+
+
+def test_end_to_end_inline_property_types_defaults_and_summary(
+    tmp_path, mkdocs_conf, ext_markdown
+) -> None:
+    """Inline property headings highlight as MATLAB with types/defaults and untyped summaries omit None."""
+    from mkdocstrings_handlers.matlab.handler import get_handler
+
+    (tmp_path / "TypedProps.m").write_text(
+        "classdef TypedProps\n"
+        "% Class with typed and untyped properties.\n"
+        "    properties\n"
+        "        typed_prop (1,1) double = 1\n"
+        "        % A typed property with a default.\n"
+        "        untyped_prop\n"
+        "        % An untyped property without a default.\n"
+        "    end\n"
+        "end\n",
+        encoding="utf-8",
+    )
+
+    local_handler = get_handler(
+        theme="material",
+        custom_templates=None,
+        tool_config=mkdocs_conf,
+        handler_config={"paths": [str(tmp_path)], "paths_recursive": False},
+        mdx=mkdocs_conf["markdown_extensions"],
+        mdx_config=mkdocs_conf["mdx_configs"],
+    )
+    local_handler._update_env(ext_markdown)
+
+    html_with_types = _render(
+        local_handler,
+        "TypedProps",
+        {"show_signature_types": True, "summary": True},
+    )
+    assert 'class="highlight language-matlab"' in html_with_types
+    assert 'class="highlight language-python"' not in html_with_types
+    assert "double" in html_with_types
+    assert "= 1" in html_with_types or "=\n" in html_with_types
+    assert "None" not in html_with_types
+
+    html_without_types = _render(
+        local_handler,
+        "TypedProps",
+        {"show_signature_types": False, "summary": False},
+    )
+    assert 'class="highlight language-matlab"' in html_without_types
+    assert "double" not in html_without_types
